@@ -1,0 +1,20 @@
+{
+
+"compilerOptions": {
+"target": "ES2022",
+"module": "NodeNext",
+"lib": ["ES2022", "DOM"],
+"moduleResolution": "NodeNext",
+"types": ["node"],
+"strict": true,
+"esModuleInterop": true,
+"skipLibCheck": true,
+"forceConsistentCasingInFileNames": true,
+"resolveJsonModule": true,
+"isolatedModules": false,
+"outDir": "dist",
+"ignoreDeprecations": "6.0"
+},
+
+"include": ["playwright.config.ts", "tests/web/**/*.ts", "tests/api/**/*.ts"],
+"exclude": ["node_modules"]}
