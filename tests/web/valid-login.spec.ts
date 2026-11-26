@@ -1,52 +1,51 @@
 import 'dotenv/config';
 import { randomUUID } from 'node:crypto';
 import { test, expect } from '../../fixtures/pageFixtures';
-import { AccountPage } from '../../pages/AccountPage';
-import { HomePage } from '../../pages/HomePage';
-import { RegisterPage } from '../../pages/RegisterPage';
-import { SuccessPage } from '../../pages/SuccessPage';
 import { RandomDataUtil } from '../../utils/dataGenerator';
 
-test('Valid customer login @master @sanity @web', async ({ browser, page, accountPage, homePage }) => {
+test('Valid customer login @master @sanity @web', async ({ page, accountPage, homePage, registerPage, loginPage, logoutPage, successPage }) => {
   const applicationUrl = process.env.WEB_APP_URL || 'http://localhost/opencart/upload/';
-  let credentials = {
-    email: process.env.APP_EMAIL || '',
-    password: process.env.APP_PASSWORD || '',
+  const customer = {
+    firstName: RandomDataUtil.getFirstName(),
+    lastName: RandomDataUtil.getLastName(),
+    email: `login-${randomUUID()}@example.com`,
+    telephone: RandomDataUtil.getPhoneNumber(),
+    password: RandomDataUtil.getPassword(),
   };
 
-  await homePage.open(applicationUrl);
+  await test.step('1) Open the application', async () => {
+    await homePage.open(applicationUrl);
+  });
 
-  if (!credentials.email || credentials.email === 'YOUR_APP_EMAIL' || !credentials.password || credentials.password === 'YOUR_APP_PASSWORD') {
-    credentials = {
-      email: `login-${randomUUID()}@example.com`,
-      password: RandomDataUtil.getPassword(),
-    };
-    const setupContext = await browser.newContext();
-    const setupPage = await setupContext.newPage();
-    const setupHomePage = new HomePage(setupPage);
-    const setupAccountPage = new AccountPage(setupPage);
-    const setupRegisterPage = new RegisterPage(setupPage);
-    const setupSuccessPage = new SuccessPage(setupPage);
+  await test.step('2) Register a temporary customer', async () => {
+    await homePage.openAccountOption('Register');
+    await expect(registerPage.heading()).toBeVisible();
+    await registerPage.register(customer);
+  });
 
-    await setupHomePage.open(applicationUrl);
-    await setupAccountPage.openOption('Register');
-    await setupRegisterPage.register({
-      firstName: RandomDataUtil.getFirstName(),
-      lastName: RandomDataUtil.getLastName(),
-      email: credentials.email,
-      telephone: RandomDataUtil.getPhoneNumber(),
-      password: credentials.password,
-    });
-    await expect(setupSuccessPage.heading()).toBeVisible();
-    await setupContext.close();
-  }
+  await test.step('3) Verify successful registration', async () => {
+    await expect(successPage.heading()).toBeVisible();
+  });
 
-  await accountPage.openOption('Login');
+  await test.step('4) Log out', async () => {
+    await homePage.openAccountOption('Logout');
+    await expect(logoutPage.heading()).toBeVisible();
+  });
 
-  await expect(accountPage.heading('Returning Customer')).toBeVisible();
-  await accountPage.login(credentials.email, credentials.password);
+  await test.step('5) Navigate to Login', async () => {
+    await homePage.openAccountOption('Login');
+    await expect(accountPage.heading('Returning Customer')).toBeVisible();
+  });
 
-  await expect(page).toHaveURL(/route=account\/account/);
-  await expect(accountPage.heading('My Account')).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Logout', exact: true })).toBeVisible();
+  await test.step('6) Log in with the registered credentials', async () => {
+    await loginPage.login(customer.email, customer.password);
+  });
+
+  await test.step('7) Verify successful authentication', async () => {
+    await expect(accountPage.heading('My Account')).toBeVisible();
+  });
+
+  await test.step('8) Verify authenticated account navigation', async () => {
+    await expect(page.getByRole('link', { name: 'Logout', exact: true })).toBeVisible();
+  });
 });
