@@ -4,7 +4,7 @@ import { test, expect } from '../../fixtures/pageFixtures';
 import { RandomDataUtil } from '../../utils/dataGenerator';
 import { Helper } from '../../utils/helper';
 
-test('Complete customer shopping journey @master @regression @end-to-end @web', async ({ accountPage, homePage, registerPage, loginPage, logoutPage, successPage, searchPage, productPage, cartPage }) => {
+test('Complete customer shopping journey @master @regression @e2e @web', async ({ accountPage, homePage, registerPage, loginPage, logoutPage, successPage, searchPage, productPage, cartPage }) => {
   test.setTimeout(90_000);
   const customer = {
     firstName: RandomDataUtil.getFirstName(),

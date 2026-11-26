@@ -79,7 +79,7 @@ test.describe('Carts API Tests', () => {
     const valid = validate(await response.json());
     expect(valid, JSON.stringify(validate.errors)).toBe(true);
   });
-  test('Cart CRUD workflow @master @end-to-end @api', async ({ request }) => {
+  test('Cart CRUD workflow @master @api', async ({ request }) => {
     const createdResponse = await request.post(url(Routes.CREATE_CART), { data: cart });
     expect(createdResponse.status()).toBe(201);
     const created = await createdResponse.json();

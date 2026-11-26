@@ -71,7 +71,7 @@ test.describe('Users API Tests', () => {
     const valid = validate(await response.json());
     expect(valid, JSON.stringify(validate.errors)).toBe(true);
   });
-  test('User CRUD workflow @master @end-to-end @api', async ({ request }) => {
+  test('User CRUD workflow @master @api', async ({ request }) => {
     const payload = userPayload();
     const createdResponse = await request.post(url(Routes.CREATE_USER), { data: payload });
     expect(createdResponse.status()).toBe(201);
