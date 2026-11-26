@@ -38,7 +38,7 @@ export default defineConfig({
     screenshot: "only-on-failure",
     video: "retain-on-failure",
 
-    headless: false,
+    headless: process.env.CI ? true : false,
 
     // Set default viewport size for consistency
     viewport: { width: 1280, height: 720 },
