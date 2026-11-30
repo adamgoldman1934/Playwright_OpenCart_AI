@@ -74,7 +74,8 @@ pipeline {
     always {
       archiveArtifacts artifacts: 'reports/**,custom-report/**,allure-results/**', allowEmptyArchive: true
       junit testResults: 'reports/results.xml', allowEmptyResults: true
-      allure includeProperties: false, results: [[path: 'allure-results']]
+      // Use the classic Allure 2 dashboard (Overview, Trend, Suites, etc.).
+      allure allureVersion: '2.29.0', includeProperties: false, results: [[path: 'allure-results']]
       publishHTML([
         allowMissing: true,
         alwaysLinkToLastBuild: true,
