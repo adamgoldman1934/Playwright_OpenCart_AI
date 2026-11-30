@@ -9,7 +9,6 @@
   "devDependencies": {
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.6",
-    "allure-commandline": "^2.29.0",
     "typescript": "^7.0.2"
   },
   "dependencies": {

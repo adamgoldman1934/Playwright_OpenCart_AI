@@ -72,22 +72,9 @@ pipeline {
   }
   post {
     always {
-      archiveArtifacts artifacts: 'reports/**,custom-report/**,allure-results/**,allure-report/**', allowEmptyArchive: true
+      archiveArtifacts artifacts: 'reports/**,custom-report/**,allure-results/**', allowEmptyArchive: true
       junit testResults: 'reports/results.xml', allowEmptyResults: true
-      // Jenkins has Allure 3 only; generate the classic Allure 2 dashboard locally.
-      powershell '''
-        if (Test-Path -LiteralPath 'allure-results') {
-          npx allure generate allure-results --clean -o allure-report
-        }
-      '''
-      publishHTML([
-        allowMissing: true,
-        alwaysLinkToLastBuild: true,
-        keepAll: true,
-        reportDir: 'allure-report',
-        reportFiles: 'index.html',
-        reportName: 'Allure 2 Report'
-      ])
+      allure includeProperties: false, results: [[path: 'allure-results']]
       publishHTML([
         allowMissing: true,
         alwaysLinkToLastBuild: true,
